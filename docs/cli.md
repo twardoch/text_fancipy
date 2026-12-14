@@ -40,7 +40,7 @@ Read from a file; optionally write to a file.
 fancipy mono -f input.txt -o output.txt
 ```
 
-### `fancipy <style>`  (stdin)
+### `fancipy <style>` (stdin)
 
 If neither `-t` nor `-f` is given, reads from standard input.
 
@@ -75,18 +75,18 @@ fancipy show
 
 ## Style codes
 
-| Code | Description |
-|------|-------------|
+| Code   | Description                       |
+| ------ | --------------------------------- |
 | `dflt` | Plain text (identity — no change) |
-| `mono` | Monospace |
-| `bold` | Serif Bold |
-| `bdit` | Serif Bold Italic |
-| `sans` | Sans-serif |
-| `snbd` | Sans-serif Bold |
-| `snit` | Sans-serif Italic |
-| `snbi` | Sans-serif Bold Italic |
-| `scrb` | Script Bold |
-| `frak` | Fraktur Bold |
-| `parn` | Parenthesised |
-| `circ` | Circled |
-| `wide` | Fullwidth (wide) |
+| `mono` | Monospace                         |
+| `bold` | Serif Bold                        |
+| `bdit` | Serif Bold Italic                 |
+| `sans` | Sans-serif                        |
+| `snbd` | Sans-serif Bold                   |
+| `snit` | Sans-serif Italic                 |
+| `snbi` | Sans-serif Bold Italic            |
+| `scrb` | Script Bold                       |
+| `frak` | Fraktur Bold                      |
+| `parn` | Parenthesised                     |
+| `circ` | Circled                           |
+| `wide` | Fullwidth (wide)                  |

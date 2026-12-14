@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+
 - Jekyll documentation site (`docs/`) with style gallery, CLI reference, and
   Python API pages
 - Comprehensive test suite: 11 tests covering exact round-trips, per-style
@@ -14,6 +15,7 @@ All notable changes to this project will be documented in this file.
   `unfancipy_all` for convenient top-level import
 
 ### Changed
+
 - **Build system migrated** from pyscaffold/setuptools-scm to
   **hatchling + hatch-vcs** — `pyproject.toml` is now the single source of
   truth; `setup.cfg` and `setup.py` are superseded
@@ -30,12 +32,14 @@ All notable changes to this project will be documented in this file.
 ## [2.7.6] - 2026-05-17
 
 ### Added
+
 - Unicode decomposition and normalization support (NFD before translate, NFC after)
 - `unicodedata2` fast-path with stdlib `unicodedata` fallback
 
 ## [2.7.5] - 2025
 
 ### Added
+
 - Initial comprehensive style set: mono, bold, bdit, sans, snbd, snit, snbi,
   scrb, frak, parn, circ, wide
 - CLI via `fire` with per-style subcommands, `undo`, and `show`

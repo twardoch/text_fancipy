@@ -16,15 +16,15 @@ Convert plain ASCII letters in `text` to the requested Unicode style.
 
 **Parameters**
 
-| Name | Type | Description |
-|------|------|-------------|
-| `text` | `str` | Input text — any Unicode characters accepted |
+| Name    | Type  | Description                                   |
+| ------- | ----- | --------------------------------------------- |
+| `text`  | `str` | Input text — any Unicode characters accepted  |
 | `style` | `str` | Style code, e.g. `"bold"`, `"scrb"`, `"circ"` |
 
 **Returns** `str` — text with A-Za-z replaced by styled equivalents.
 
 Non-letter characters (digits, spaces, punctuation) are passed through
-unchanged.  Accented Latin letters survive the round-trip via NFD/NFC
+unchanged. Accented Latin letters survive the round-trip via NFD/NFC
 normalization.
 
 ```python
@@ -35,7 +35,7 @@ fancipy("Étienne", "scrb")
 # → '𝓔́𝓽𝓲𝓮𝓷𝓷𝓮'  (accent preserved)
 ```
 
----
+______________________________________________________________________
 
 ## `unfancipy(text, style)`
 
@@ -43,9 +43,9 @@ Reverse a specific style, converting styled letters back to plain ASCII.
 
 **Parameters**
 
-| Name | Type | Description |
-|------|------|-------------|
-| `text` | `str` | Fancy-styled text |
+| Name    | Type  | Description                                                    |
+| ------- | ----- | -------------------------------------------------------------- |
+| `text`  | `str` | Fancy-styled text                                              |
 | `style` | `str` | The style to undo (must match the style used during `fancipy`) |
 
 **Returns** `str`
@@ -55,7 +55,7 @@ unfancipy("𝐇𝐞𝐥𝐥𝐨", "bold")
 # → 'Hello'
 ```
 
----
+______________________________________________________________________
 
 ## `unfancipy_all(text)`
 
@@ -64,8 +64,8 @@ Safe on text that mixes multiple styles or contains no styled characters.
 
 **Parameters**
 
-| Name | Type | Description |
-|------|------|-------------|
+| Name   | Type  | Description                                                   |
+| ------ | ----- | ------------------------------------------------------------- |
 | `text` | `str` | Text potentially containing any mix of styled Unicode letters |
 
 **Returns** `str`
@@ -76,7 +76,7 @@ unfancipy_all(mixed)
 # → 'Hello World'
 ```
 
----
+______________________________________________________________________
 
 ## `_precomputed_tables`
 
@@ -90,7 +90,7 @@ list(_precomputed_tables.keys())
 #  'snbi', 'scrb', 'frak', 'parn', 'circ', 'wide']
 ```
 
----
+______________________________________________________________________
 
 ## Complete example
 

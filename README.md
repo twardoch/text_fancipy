@@ -18,6 +18,7 @@ Text FanciPy converts standard English letters (A-Z, a-z) into various Unicode "
 ### What does Text FanciPy do?
 
 It transforms plain English letters into stylized Unicode versions. For example:
+
 - **𝐛𝐨𝐥𝐝**
 - 𝘴𝘤𝘳𝘪𝘱𝘵𝘦𝘥
 - 𝚖𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎𝚍
@@ -28,6 +29,7 @@ It handles accented Latin letters by breaking them down before conversion, then 
 ### Who is it for?
 
 Anyone who wants to add visual flair to text:
+
 - Social media users making posts stand out
 - Designers needing quick decorative effects
 - Developers generating styled text for non-critical applications
@@ -73,6 +75,7 @@ fancipy <style_code> -t "Your text here"
 ```
 
 Example using `scrb` (Script Bold):
+
 ```bash
 $ fancipy scrb -t "Książęcych spóźnień czułość"
 𝓚𝓼𝓲𝓪̨𝔃̇𝓮̨𝓬𝔂𝓬𝓱 𝓼𝓹𝓸́𝔃́𝓷𝓲𝓮𝓷́ 𝓬𝔃𝓾ł𝓸𝓼́𝓬́
@@ -85,6 +88,7 @@ fancipy undo -t "𝖶𝗁𝖺𝗍 ⓐ 𝖜𝖔𝖓𝖉𝖊𝖗𝖋𝖚𝖑 𝒘�
 ```
 
 Output:
+
 ```
 What a wonderful world!
 ```
@@ -96,6 +100,7 @@ echo "Hello World" | fancipy bold | fancipy undo
 ```
 
 Output:
+
 ```
 Hello World
 ```
@@ -107,7 +112,7 @@ fancipy <style_code> -f input.txt -o output.txt
 fancipy undo -f styled_input.txt -o normal_output.txt
 ```
 
-If no input (`-t` or `-f`) is provided, it reads from standard input.  
+If no input (`-t` or `-f`) is provided, it reads from standard input.\
 If no output (`-o`) is specified, it prints to standard output.
 
 **5. List available styles:**
@@ -162,22 +167,26 @@ print(f"Regular from mixed: {regular_text}")
 ### Core Logic (`fancipy.py`)
 
 **1. Unicode Normalization:**
+
 - Input text is normalized to NFD (decomposed form) before processing
 - Converted text is normalized back to NFC (composed form) after processing
 - Uses `unicodedata2` if available, falls back to `unicodedata`
 
 **2. Translation Tables:**
+
 - `create_tables()` builds translation dictionaries for each style
 - Starting Unicode points are defined for uppercase and lowercase 'A'
 - All other letters are calculated relative to these starting points
 - Forward and reverse tables are cached in `_precomputed_tables` for reuse
 
 **3. Conversion Functions:**
+
 - `fancipy(text, style)`: Normalizes input, translates, then recomposes
 - `unfancipy(text, style)`: Uses reverse translation tables
 - `unfancipy_all(text)`: Attempts to undo all known styles in sequence
 
 **4. CLI (`__main__.py`):**
+
 - Built with the `fire` library
 - Dynamically creates style-specific methods at runtime
 - `undo` reverses any known styling
@@ -186,10 +195,12 @@ print(f"Regular from mixed: {regular_text}")
 ### Contribution Guidelines
 
 **Code Style:**
+
 - `ruff` for linting and formatting; `mypy` for type-checking
 - Run `pip install -e ".[dev]"` then `ruff check src/ tests/` and `mypy src/text_fancipy/`
 
 **Pull Requests:**
+
 - Run `pytest tests/ -v` before submitting — all 11 tests must pass
 - Write clear commit messages; update `CHANGELOG.md`
 - Add tests for any new behaviour
